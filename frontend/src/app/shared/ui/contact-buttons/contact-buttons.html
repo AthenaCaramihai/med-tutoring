@@ -8,7 +8,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      WhatsApp
+      {{ copy.whatsapp }}
     </a>
     <a
       class="btn"
@@ -16,9 +16,9 @@
       [class.btn--outline]="variant() === 'default'"
       [href]="contact.smsUrl"
     >
-      SMS
+      {{ copy.sms }}
     </a>
   </div>
 } @else if (links() === null) {
-  <p class="unavailable" role="status">Momentan nu putem afișa datele de contact</p>
+  <p class="unavailable" role="status">{{ copy.unavailable }}</p>
 }

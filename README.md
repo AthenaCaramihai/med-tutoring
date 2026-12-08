@@ -66,8 +66,7 @@ med-tutoring/
 │   ├── requirements/
 │   ├── mockups/
 │   └── decisions/
-├── ai/
-├── docker-compose.yml
+├── compose.yaml
 ├── .env.example
 ├── AGENTS.md
 └── README.md

@@ -31,6 +31,10 @@ flowchart LR
 - Only nginx publishes ports to the host. Postgres and MinIO are reachable only inside the network.
 - Named volumes hold data; backups are taken from them (see below).
 
+## Application logs
+
+The backend writes application and Uvicorn logs to stdout/stderr. Docker's `local` logging driver stores and rotates them, retaining up to three 10 MB files per backend container. View them with `docker compose logs -f backend`; the files are managed by Docker and are not stored in the repository.
+
 ## Configuration
 
 Environment variables, documented in `.env.example`. Typical groups: database URL, JWT secret and lifetimes, storage endpoint and credentials, allowed origins, Jitsi domain and secret, contact defaults.

@@ -30,10 +30,9 @@ Modular Monolith + Clean Architecture + DDD, feature-based. REST API, JWT + refr
 ```
 backend/          modular monolith API            -> backend/AGENTS.md
 frontend/         Angular app                     -> frontend/AGENTS.md
-infrastructure/   docker/, nginx/, scripts/       -> infrastructure/AGENTS.md
+infrastructure/   deployment guidance             -> infrastructure/AGENTS.md
 docs/             requirements/, architecture/, api/, decisions/, mockups/
-ai/               decisions/, prompts/, workflows/ (AI-assisted work, reusable prompts)
-docker-compose.yml, README.md
+compose.yaml, README.md
 ```
 
 Before a feature: read the matching file in `docs/requirements/`, the relevant ADRs in `docs/decisions/`, and the mockups in `docs/mockups/`. Don't invent requirements: ask.

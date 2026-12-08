@@ -14,20 +14,20 @@ describe('HomePage', () => {
     return { fixture, http };
   }
 
-  it('afișează un singur titlu principal', async () => {
+  it('does not render bundled descriptions before admin content exists', async () => {
     const { fixture, http } = setup();
     http.expectOne('/api/v1/contact').flush(null, { status: 500, statusText: 'Error' });
     await fixture.whenStable();
 
-    const headings = fixture.nativeElement.querySelectorAll('h1');
-    expect(headings.length).toBe(1);
-    expect(headings[0].textContent).toContain('Chimie pe înțelesul tău');
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('h1')).toBeNull();
+    expect(root.querySelector('.hero, .about, .how, .cta')).toBeNull();
   });
 
-  it('face o singură cerere pentru contact și afișează butoanele WhatsApp și SMS', async () => {
+  it('makes one contact request and displays WhatsApp and SMS links', async () => {
     const { fixture, http } = setup();
 
-    // expectOne eșuează dacă ar exista două cereri (hero + secțiunea de contact)
+    // expectOne fails if the component creates duplicate requests.
     http.expectOne('/api/v1/contact').flush({
       whatsappUrl: 'https://wa.me/40712345678?text=Salut',
       smsUrl: 'sms:+40712345678?body=Salut',
@@ -36,11 +36,11 @@ describe('HomePage', () => {
 
     const whatsapp = fixture.nativeElement.querySelectorAll('a[href^="https://wa.me/"]');
     const sms = fixture.nativeElement.querySelectorAll('a[href^="sms:"]');
-    expect(whatsapp.length).toBe(2); // hero + contact
-    expect(sms.length).toBe(2);
+    expect(whatsapp.length).toBe(1);
+    expect(sms.length).toBe(1);
   });
 
-  it('arată un mesaj, nu butoane stricate, dacă backend-ul nu răspunde', async () => {
+  it('shows an unavailable message instead of broken links when the backend fails', async () => {
     const { fixture, http } = setup();
 
     http.expectOne('/api/v1/contact').flush(null, { status: 503, statusText: 'Unavailable' });

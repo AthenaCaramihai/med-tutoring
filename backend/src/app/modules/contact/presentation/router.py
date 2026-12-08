@@ -1,4 +1,3 @@
-import logging
 from collections.abc import Callable
 from typing import Annotated
 
@@ -7,8 +6,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.modules.contact.application.get_contact_links import GetContactLinks
 from app.modules.contact.domain.errors import ContactError
 from app.modules.contact.presentation.schemas import ContactLinksOut
-
-logger = logging.getLogger(__name__)
 
 
 def build_router(get_contact_links: Callable[..., GetContactLinks]) -> APIRouter:
@@ -26,8 +23,6 @@ def build_router(get_contact_links: Callable[..., GetContactLinks]) -> APIRouter
         try:
             links = await use_case()
         except ContactError:
-            # Configurare greșită (număr sau mesaj invalid): vizitatorul nu primește detalii interne.
-            logger.exception("Datele de contact sunt configurate greșit")
             raise HTTPException(
                 status_code=503, detail="Contactul nu este disponibil momentan."
             )

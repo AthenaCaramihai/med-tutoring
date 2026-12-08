@@ -65,10 +65,8 @@ frontend/src/app/
 ```bash
 npm ci
 npm start               # dev server
-npm run lint
 npm test                # unit tests
 npm run build
-npm run e2e             # Playwright (if configured)
 ```
 
-Adjust to the real scripts if they differ, and keep this section accurate.
+Linting and end-to-end test scripts are not configured yet. Update this section when they are added.

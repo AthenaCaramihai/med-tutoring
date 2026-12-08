@@ -1,16 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/plus-jakarta-sans';
 
-/* Tokenii de design: se definesc o singurÄƒ datÄƒ, aici. */
 :root {
-  --color-emerald: #0e7c5f;
-  --color-emerald-dark: #0a5a45;
-  --color-emerald-deep: #073d2f;
-  --color-emerald-tint: #e8f4ef;
-  --color-mustard: #e0a800;
+  --color-white: #ffffff;
+  --color-emerald: #047857;
+  --color-emerald-dark: #064e3b;
+  --color-emerald-deep: #064e3b;
+  --color-emerald-tint: #ecfdf5;
+  --color-mustard: #e3a918;
   --color-mustard-tint: #fff4d1;
-  --color-mustard-ink: #8a6200;
+  --color-mustard-ink: #2a2100;
   --color-ink: #1f2a24;
   --color-muted: #4b5a53;
   --color-line: #d5e3dd;
@@ -34,7 +33,7 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--color-ink);
-  background: #fff;
+  background: var(--color-white);
   line-height: 1.5;
 }
 
@@ -64,7 +63,7 @@ a {
 }
 
 .on-dark :focus-visible {
-  outline-color: #fff;
+  outline-color: var(--color-white);
 }
 
 .container {
@@ -73,7 +72,6 @@ a {
   padding-inline: 24px;
 }
 
-/* Butoane È™i etichete folosite Ã®n mai multe locuri */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -95,23 +93,23 @@ a {
 .btn--primary {
   background: var(--color-emerald);
   border-color: var(--color-emerald);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .btn--accent {
   background: var(--color-mustard);
   border-color: var(--color-mustard);
-  color: var(--color-ink);
+  color: var(--color-mustard-ink);
 }
 
 .btn--light {
-  background: #fff;
-  border-color: #fff;
+  background: var(--color-white);
+  border-color: var(--color-white);
   color: var(--color-emerald-dark);
 }
 
 .btn--outline {
-  background: #fff;
+  background: var(--color-white);
   border-color: var(--color-emerald);
   color: var(--color-emerald-dark);
 }

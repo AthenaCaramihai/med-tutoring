@@ -4,11 +4,7 @@ from app.modules.contact.domain.value_objects import MessageTemplate, PhoneNumbe
 
 
 class EnvContactSettingsRepository:
-    """Citește datele de contact din variabilele de mediu și le transformă în obiecte de domeniu.
-
-    Când contactul va fi editabil de profesor, scrii `SqlAlchemyContactSettingsRepository`
-    cu aceeași metodă `get()` și schimbi o linie în bootstrap.py. Restul codului nu se modifică.
-    """
+    """Build contact domain settings from typed environment configuration."""
 
     def __init__(self, settings: Settings) -> None:
         self._settings = settings

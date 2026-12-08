@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 
+import { RO } from '../../../../i18n/ro';
 import { ContactService } from '../../../core/contact/contact.service';
 
 @Component({
@@ -10,7 +11,6 @@ import { ContactService } from '../../../core/contact/contact.service';
 })
 export class ContactButtons {
   protected readonly links = inject(ContactService).links;
-
-  /** "on-dark" pentru fundaluri închise (secțiunea de contact). */
+  protected readonly copy = RO.contactButtons;
   readonly variant = input<'default' | 'on-dark'>('default');
 }
