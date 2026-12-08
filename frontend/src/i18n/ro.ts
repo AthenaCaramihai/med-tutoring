@@ -4,4 +4,5 @@ export const RO = {
     sms: 'SMS',
     unavailable: 'Momentan nu putem afișa datele de contact',
   },
+  authButton: 'Autentificare',
 } as const;
