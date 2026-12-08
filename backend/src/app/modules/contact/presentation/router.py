@@ -1,26 +1,36 @@
-# backend/src/app/modules/contact/presentation/router.py
+import logging
+from collections.abc import Callable
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
-from app.config import Settings, get_settings
-from app.modules.contact.domain.contact_settings import ContactSettings
+from app.modules.contact.application.get_contact_links import GetContactLinks
+from app.modules.contact.domain.errors import ContactError
 from app.modules.contact.presentation.schemas import ContactLinksOut
 
-router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
-@router.get(
-    "",
-    response_model=ContactLinksOut,
-    summary="Linkuri WhatsApp și SMS cu mesaj predefinit",
-)
-def get_contact_links(
-    settings: Annotated[Settings, Depends(get_settings)],
-) -> ContactLinksOut:
-    contact = ContactSettings(
-        phone=settings.contact_phone, message=settings.contact_message
+def build_router(get_contact_links: Callable[..., GetContactLinks]) -> APIRouter:
+    """Primește furnizorul cazului de utilizare ca parametru, deci nu importă infrastructure."""
+    router = APIRouter(prefix="/contact", tags=["contact"])
+
+    @router.get(
+        "",
+        response_model=ContactLinksOut,
+        summary="Linkuri WhatsApp și SMS cu mesaj predefinit",
     )
-    return ContactLinksOut(
-        whatsapp_url=contact.whatsapp_url(), sms_url=contact.sms_url()
-    )
+    async def read_contact_links(
+        use_case: Annotated[GetContactLinks, Depends(get_contact_links)],
+    ) -> ContactLinksOut:
+        try:
+            links = await use_case()
+        except ContactError:
+            # Configurare greșită (număr sau mesaj invalid): vizitatorul nu primește detalii interne.
+            logger.exception("Datele de contact sunt configurate greșit")
+            raise HTTPException(
+                status_code=503, detail="Contactul nu este disponibil momentan."
+            )
+        return ContactLinksOut(whatsapp_url=links.whatsapp_url, sms_url=links.sms_url)
+
+    return router

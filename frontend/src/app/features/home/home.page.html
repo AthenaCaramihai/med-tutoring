@@ -1,0 +1,111 @@
+<main>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="chip">Meditații individuale și online</span>
+        <h1 id="home-title">Chimie pe înțelesul tău</h1>
+        <p class="lead">
+          Pregătește-te pentru notele de la clasă sau pentru admiterea la medicină,
+          cu explicații clare și exerciții adaptate nivelului tău.
+        </p>
+        <app-contact-buttons />
+        <p class="hint">Scrie-ne și stabilim prima conversație.</p>
+      </div>
+
+      <div class="hero__art" aria-label="Ilustrație cu moleculă">
+        <svg
+          class="molecule"
+          viewBox="0 0 400 320"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle cx="200" cy="160" r="72" fill="none" stroke="currentColor" stroke-width="12" />
+          <circle cx="200" cy="160" r="34" fill="var(--color-emerald)" />
+          <circle cx="95" cy="95" r="32" fill="var(--color-mustard)" />
+          <circle cx="305" cy="95" r="32" fill="var(--color-mustard)" />
+          <circle cx="95" cy="225" r="32" fill="var(--color-mustard)" />
+          <circle cx="305" cy="225" r="32" fill="var(--color-mustard)" />
+          <path d="M122 118L169 148M278 118L231 148M122 202L169 172M278 202L231 172" stroke="currentColor" stroke-width="12" />
+        </svg>
+        <div class="hero__badge">Chimie organică · Inorganică · Admitere</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="container about__inner">
+      <div class="about__photo" aria-label="Loc rezervat pentru fotografia tutorei">
+        <span class="about__initial" aria-hidden="true">AC</span>
+      </div>
+      <div class="about__copy">
+        <span class="chip">Despre mine</span>
+        <h2 id="about-title">Meditații clare, blânde și orientate spre rezultate</h2>
+        <p class="about__text">
+          Lucrez cu elevii pas cu pas, explicând conceptele într-un mod aplicat și verificând
+          dacă știu să le folosească în probleme.
+        </p>
+        <ul class="checks">
+          @for (fact of aboutFacts; track fact) {
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{{ fact }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="container how__inner">
+      <div>
+        <span class="chip">Cum lucrăm</span>
+        <h2 id="how-title">Un proces simplu, adaptat ție</h2>
+        <p class="section-lead">Pornim de la nivelul actual și stabilim obiectivele în fiecare etapă.</p>
+      </div>
+
+      <ol class="steps">
+        @for (step of steps; track step.title) {
+          <li class="step">
+            <span class="step__number" aria-hidden="true">{{ $index + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </li>
+        }
+      </ol>
+
+      <div class="features-block">
+        <h3 class="features-block__title">Tot ce ai nevoie într-un singur loc</h3>
+        <ul class="features">
+          @for (feature of features; track feature.title) {
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path [attr.d]="feature.iconPath" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.description }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="contact-title">
+    <div class="container cta__inner">
+      <div class="cta__copy">
+        <span class="chip">Contact</span>
+        <h2 id="contact-title">Hai să începem!</h2>
+        <p>Scrie-ne pe WhatsApp sau SMS pentru a stabili nivelul, obiectivul și următorul pas.</p>
+      </div>
+      <app-contact-buttons variant="on-dark" />
+    </div>
+  </section>
+</main>

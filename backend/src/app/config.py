@@ -1,17 +1,13 @@
 from functools import lru_cache
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    contact_phone: str
-    contact_message: str
+    """Setări citite din variabilele de mediu (în Docker vin din .env)."""
 
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore",
-    )
+    contact_phone: str  # internațional, doar cifre, fără "+" (ex: 40712345678)
+    contact_message: str  # mesajul predefinit pentru WhatsApp și SMS
 
 
 @lru_cache

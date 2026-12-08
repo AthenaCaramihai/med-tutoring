@@ -1,0 +1,10 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.unavailable {
+  font-size: 15px;
+  color: var(--color-muted);
+}

@@ -1,4 +1,3 @@
-# backend/src/app/health.py
 from fastapi import APIRouter
 from pydantic import BaseModel
 

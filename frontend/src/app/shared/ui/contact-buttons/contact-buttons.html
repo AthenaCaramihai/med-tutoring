@@ -1,0 +1,24 @@
+@if (links(); as contact) {
+  <div class="buttons">
+    <a
+      class="btn"
+      [class.btn--light]="variant() === 'on-dark'"
+      [class.btn--primary]="variant() === 'default'"
+      [href]="contact.whatsappUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      WhatsApp
+    </a>
+    <a
+      class="btn"
+      [class.btn--accent]="variant() === 'on-dark'"
+      [class.btn--outline]="variant() === 'default'"
+      [href]="contact.smsUrl"
+    >
+      SMS
+    </a>
+  </div>
+} @else if (links() === null) {
+  <p class="unavailable" role="status">Momentan nu putem afișa datele de contact</p>
+}
